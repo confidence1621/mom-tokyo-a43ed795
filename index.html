@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>엄마랑 도쿄 여행</title>
+<meta name="claude:search" content="2015년 11월 엄마와 함께한 4박 5일 도쿄 여행 사진 앨범. 날짜별로 아사쿠사, 오다이바, 신주쿠·시부야, 하코네 사진을 넘겨 보고, 사진을 누르면 크게 보며 자동 슬라이드쇼도 볼 수 있다. 큰 글씨와 붉은 신사 문 색을 쓴 따뜻한 여행 앨범.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@500;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 다정하고 큰 글씨, 엄마가 한 손으로 넘겨보는 앨범
+   IDEA: 여행 기차표처럼 생긴 날짜 표 + 사진첩
+   PICTURE: 첫 화면 가득 밤의 센소지 사진
+   COLOUR and TYPE: 센소지 주홍 #c8341f, 유카타 남색 #1d2a4a, 흰 종이 / Noto Sans KR 800 + Gowun Dodum
+   LAYOUT: 표지 → 날짜 바로가기 → 날마다 표 한 장 + 사진 격자 → 마지막 인사 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12161f);--ink:light-dark(#1b2233,#eef0f4);--sub:light-dark(#5b6476,#a8b0bf);--red:#c8341f;--navy:light-dark(#1d2a4a,#26365e);--line:light-dark(#e6e8ee,#283041);--card:light-dark(#f6f4f1,#1a2030)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
+h1,h2,.k{font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+button{font:inherit;cursor:pointer}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.cover{position:relative;height:min(92svh,860px);min-height:520px;overflow:hidden;background:#0b0d14;color:#fff}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 35%,rgba(5,8,18,.85) 100%)}
+.cover .t{position:absolute;z-index:1;left:max(6vw,20px);right:max(6vw,20px);bottom:clamp(28px,7vh,70px)}
+.cover h1{margin:0;font-size:clamp(44px,10vw,88px);line-height:1.05;font-weight:800;text-wrap:balance}
+.cover p{margin:14px 0 0;font-size:clamp(18px,2.6vw,24px);opacity:.95}
+.cover .go{margin-top:22px;display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;border:0;border-radius:999px;padding:14px 24px;font-size:19px;font-family:"Noto Sans KR",sans-serif;font-weight:800}
+
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:8px;overflow-x:auto;padding:10px max(4vw,12px);scrollbar-width:none}
+nav a{flex:none;text-decoration:none;color:var(--ink);background:var(--card);border-radius:999px;padding:9px 16px;font-size:16px;white-space:nowrap}
+nav a b{color:var(--red);margin-right:4px;font-family:"Noto Sans KR",sans-serif}
+
+.intro{max-width:760px;margin:0 auto;padding:44px max(5vw,18px) 8px;font-size:19px}
+.intro b{color:var(--red)}
+
+.day{max-width:1240px;margin:0 auto;padding:40px max(4vw,12px) 20px}
+.ticket{display:grid;grid-template-columns:auto 1fr;background:var(--navy);color:#fff;border-radius:16px;overflow:hidden;margin-bottom:18px;position:relative}
+.ticket .n{background:var(--red);padding:18px 22px;display:grid;place-content:center;text-align:center;border-right:3px dashed rgba(255,255,255,.55)}
+.ticket .n small{display:block;font-size:14px;opacity:.9}
+.ticket .n strong{font:800 40px/1 "Noto Sans KR",sans-serif}
+.ticket .b{padding:16px 20px}
+.ticket .d{font-size:15px;opacity:.85}
+.ticket h2{margin:2px 0 4px;font-size:clamp(24px,4vw,34px);line-height:1.2;font-weight:800}
+.ticket p{margin:0;font-size:17px;opacity:.92}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(150px,44vw,230px);grid-auto-flow:dense;gap:8px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:220px;gap:10px}}
+@media(min-width:1050px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:240px}}
+.ph{position:relative;border:0;padding:0;border-radius:12px;overflow:hidden;background:var(--card)}
+.ph.tall{grid-row:span 2}
+.ph.wide{grid-column:span 2}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.ph:hover img{transform:scale(1.04)}
+.ph span{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;color:#fff;font-size:15px;text-align:left;background:linear-gradient(transparent,rgba(0,0,0,.72));line-height:1.35}
+.ph:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+
+.end{text-align:center;padding:60px max(5vw,18px) 80px;max-width:760px;margin:0 auto}
+.end img{width:min(360px,80%);border-radius:50%;aspect-ratio:1;object-fit:cover;border:6px solid var(--red)}
+.end h2{font-size:clamp(30px,6vw,46px);margin:22px 0 6px;line-height:1.15}
+.end p{color:var(--sub);margin:0}
+.end .go{margin-top:24px;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:14px 26px;font-size:18px}
+
+.lb{position:fixed;inset:0;z-index:20;background:#05070c;color:#fff;display:none;flex-direction:column}
+.lb.on{display:flex}
+.lb .top{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;gap:8px}
+.lb .cnt{font-size:16px;opacity:.85;padding-left:6px}
+.lb .btn{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:999px;min-width:48px;height:48px;padding:0 16px;font-size:17px}
+.lb .btn.play[aria-pressed=true]{background:var(--red)}
+.track{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 8px}
+.slide img{max-width:100%;max-height:calc(100svh - 170px);object-fit:contain;border-radius:6px}
+.slide p{margin:12px 0 0;font-size:20px;text-align:center;padding:0 12px}
+.lb .arr{position:absolute;top:50%;transform:translateY(-50%);width:54px;height:54px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:26px}
+.lb .prev{left:10px}.lb .next{right:10px}
+@media(max-width:600px){.lb .arr{display:none}}
+</style>
+</head>
+<body>
+<header class="cover">
+  <img src="p/1_013.jpg" alt="밤의 센소지와 스카이트리">
+  <div class="t">
+    <h1>엄마랑 도쿄</h1>
+    <p>2015년 11월 9일 – 13일 · 4박 5일의 추억</p>
+    <button class="go" id="startShow">▶ 사진 크게 보기</button>
+  </div>
+</header>
+
+<nav><div class="scroll" id="nav"></div></nav>
+
+<section class="intro">
+  <p>엄마, 우리 도쿄 갔던 거 기억나요? 아사쿠사 밤 풍경부터 오다이바 건담, 유카타 입고 온천, 하코네 해적선까지. 그때 사진 <b id="total"></b>장을 날짜별로 모아 봤어요.</p>
+  <p>사진을 <b>누르면 크게</b> 보이고, 옆으로 밀면 다음 사진으로 넘어가요.</p>
+</section>
+
+<main id="days"></main>
+
+<section class="end">
+  <img src="p/1_002.jpg" alt="비행기 안에서 엄마와 아들 셀카">
+  <h2>엄마, 또 같이 가요</h2>
+  <p>2015년 11월 · 도쿄 · 하코네</p>
+  <button class="go" id="toTop">처음으로 ↑</button>
+</section>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+  <div class="top">
+    <span class="cnt" id="cnt"></span>
+    <div style="display:flex;gap:8px">
+      <button class="btn play" id="play" aria-pressed="false">▶ 자동 넘기기</button>
+      <button class="btn" id="close" aria-label="닫기">✕ 닫기</button>
+    </div>
+  </div>
+  <div class="track" id="track"></div>
+  <button class="arr prev" id="prev" aria-label="이전 사진">‹</button>
+  <button class="arr next" id="next" aria-label="다음 사진">›</button>
+</div>
+
+<script>
+{
+const DAYS=[
+ {n:1,date:"11월 9일 (월)",title:"출발! 우에노 · 아사쿠사",text:"인천에서 날아와 아메요코 시장, 우에노 공원, 그리고 불 밝힌 밤의 센소지."},
+ {n:2,date:"11월 10일 (화)",title:"오다이바 하루 종일 · 오에도 온천",text:"모노레일 타고 여신상, 건담, 후지TV, 메가웹. 저녁엔 유카타 입고 온천."},
+ {n:3,date:"11월 11일 (수)",title:"신주쿠 · 시부야",text:"모자 맞춰 쓰고 신주쿠 거리, 하치코 동상, 스크램블 교차로, 이치란 라멘."},
+ {n:4,date:"11월 12일 (목)",title:"하코네 당일치기 · 도쿄 야경",text:"단풍 속 등산열차, 아시노호수 해적선, 호숫가 정원. 밤엔 높은 곳에서 도쿄 야경."},
+ {n:5,date:"11월 13일 (금)",title:"집으로",text:"비행기가 오래 늦어졌지만, 라멘 한 그릇 먹고 무사히 집으로."}
+];
+const P=[{"n": "1_000.jpg", "d": 1, "w": 1600, "h": 1200, "c": "인천공항, 출발 전 설렘"}, {"n": "1_001.jpg", "d": 1, "w": 1600, "h": 1200, "c": "비행기 기다리는 엄마"}, {"n": "1_002.jpg", "d": 1, "w": 960, "h": 720, "c": "이륙! 목베개는 필수"}, {"n": "1_003.jpg", "d": 1, "w": 1600, "h": 1200, "c": "스카이라이너 타고 도쿄로"}, {"n": "1_004.jpg", "d": 1, "w": 900, "h": 1600, "c": "우에노 아메요코 시장"}, {"n": "1_005.jpg", "d": 1, "w": 900, "h": 1600, "c": "일본 와서 첫 끼"}, {"n": "1_006.jpg", "d": 1, "w": 900, "h": 1600, "c": "맛집 앞에서 한 장"}, {"n": "1_007.jpg", "d": 1, "w": 960, "h": 1600, "c": "우에노 공원 산책"}, {"n": "1_008.jpg", "d": 1, "w": 1600, "h": 1074, "c": "아사쿠사 나카미세 거리"}, {"n": "1_009.jpg", "d": 1, "w": 1600, "h": 1074, "c": "밤의 센소지 호조몬"}, {"n": "1_010.jpg", "d": 1, "w": 1200, "h": 1600, "c": "큰 등불 앞에서 셀카"}, {"n": "1_011.jpg", "d": 1, "w": 900, "h": 1600, "c": "스카이트리랑 같이"}, {"n": "1_012.jpg", "d": 1, "w": 1600, "h": 1074, "c": "불 켜진 오층탑"}, {"n": "1_013.jpg", "d": 1, "w": 1600, "h": 1074, "c": "비 온 뒤 반짝이는 센소지"}, {"n": "1_014.jpg", "d": 1, "w": 1600, "h": 1074, "c": "녹차 소프트아이스크림"}, {"n": "1_015.jpg", "d": 1, "w": 900, "h": 1600, "c": "첫날 밤 생맥주"}, {"n": "1_016.jpg", "d": 1, "w": 1600, "h": 1200, "c": "건배!"}, {"n": "1_017.jpg", "d": 1, "w": 900, "h": 1600, "c": "엄마 시원하게 한 모금"}, {"n": "2_018.jpg", "d": 2, "w": 1600, "h": 1200, "c": "유리카모메 모노레일"}, {"n": "2_019.jpg", "d": 2, "w": 1600, "h": 1074, "c": "창밖으로 레인보우 브리지"}, {"n": "2_020.jpg", "d": 2, "w": 1600, "h": 1074, "c": "모노레일 안에서"}, {"n": "2_021.jpg", "d": 2, "w": 1600, "h": 1074, "c": "자유의 여신상 앞"}, {"n": "2_022.jpg", "d": 2, "w": 1600, "h": 1200, "c": "여신상이랑 셋이서"}, {"n": "2_023.jpg", "d": 2, "w": 1600, "h": 1200, "c": "레인보우 브리지를 배경으로"}, {"n": "2_024.jpg", "d": 2, "w": 1600, "h": 1074, "c": "우산 쓰고 바다 구경"}, {"n": "2_025.jpg", "d": 2, "w": 1600, "h": 1074, "c": "스타벅스에서 잠깐 쉬어가기"}, {"n": "2_026.jpg", "d": 2, "w": 1600, "h": 1074, "c": "돈카츠 점심"}, {"n": "2_027.jpg", "d": 2, "w": 1600, "h": 1074, "c": "바삭바삭 돈카츠 정식"}, {"n": "2_028.jpg", "d": 2, "w": 1600, "h": 1540, "c": "실물 크기 건담!"}, {"n": "2_029.jpg", "d": 2, "w": 1600, "h": 1074, "c": "건담 발밑의 엄마"}, {"n": "2_030.jpg", "d": 2, "w": 1600, "h": 1074, "c": "후지TV 에스컬레이터"}, {"n": "2_031.jpg", "d": 2, "w": 1600, "h": 1074, "c": "후지TV 전망대에서"}, {"n": "2_032.jpg", "d": 2, "w": 1600, "h": 1074, "c": "방송 스튜디오 구경"}, {"n": "2_033.jpg", "d": 2, "w": 1600, "h": 1074, "c": "스탬프 랠리 열심히"}, {"n": "2_034.jpg", "d": 2, "w": 1600, "h": 1074, "c": "도주중 감옥에 갇힌 엄마"}, {"n": "2_035.jpg", "d": 2, "w": 1600, "h": 1074, "c": "레이싱 게임 운전 중"}, {"n": "2_036.jpg", "d": 2, "w": 1600, "h": 1074, "c": "메가웹 자동차 구경"}, {"n": "2_037.jpg", "d": 2, "w": 1600, "h": 900, "c": "고급차 뒷자리 사모님"}, {"n": "2_038.jpg", "d": 2, "w": 1600, "h": 900, "c": "탁구 한 판"}, {"n": "2_039.jpg", "d": 2, "w": 900, "h": 1600, "c": "유카타 입고 족욕"}, {"n": "2_040.jpg", "d": 2, "w": 1600, "h": 1200, "c": "유카타 셀카"}, {"n": "2_041.jpg", "d": 2, "w": 900, "h": 1600, "c": "따뜻한 족욕길"}, {"n": "2_042.jpg", "d": 2, "w": 900, "h": 1600, "c": "계단 위 유카타 엄마"}, {"n": "2_043.jpg", "d": 2, "w": 1600, "h": 900, "c": "오에도 온천 이야기"}, {"n": "2_044.jpg", "d": 2, "w": 1600, "h": 1200, "c": "반짝반짝 일루미네이션"}, {"n": "2_045.jpg", "d": 2, "w": 1600, "h": 1200, "c": "밤의 레인보우 브리지"}, {"n": "2_046.jpg", "d": 2, "w": 1600, "h": 1074, "c": "금빛 여신상 야경"}, {"n": "2_047.jpg", "d": 2, "w": 1200, "h": 1600, "c": "밤에 다시 만난 여신상"}, {"n": "2_048.jpg", "d": 2, "w": 1600, "h": 1200, "c": "아키하바라역"}, {"n": "3_049.jpg", "d": 3, "w": 900, "h": 1600, "c": "든든한 덮밥 점심"}, {"n": "3_050.jpg", "d": 3, "w": 960, "h": 1600, "c": "맛집 앞에서"}, {"n": "3_051.jpg", "d": 3, "w": 1600, "h": 1200, "c": "신주쿠 횡단보도"}, {"n": "3_052.jpg", "d": 3, "w": 1600, "h": 1200, "c": "버스 타고 이동"}, {"n": "3_053.jpg", "d": 3, "w": 1600, "h": 1200, "c": "시부야 하치코 동상"}, {"n": "3_054.jpg", "d": 3, "w": 1600, "h": 1200, "c": "시부야 스크램블 교차로"}, {"n": "3_055.jpg", "d": 3, "w": 900, "h": 1600, "c": "이치란 라멘 1인석"}, {"n": "3_056.jpg", "d": 3, "w": 1600, "h": 1200, "c": "이치란 간판 앞"}, {"n": "3_057.jpg", "d": 3, "w": 1200, "h": 1600, "c": "브이!"}, {"n": "3_058.jpg", "d": 3, "w": 1200, "h": 1600, "c": "반짝이는 조명 거리"}, {"n": "4_059.jpg", "d": 4, "w": 1600, "h": 1200, "c": "하코네 도착"}, {"n": "4_060.jpg", "d": 4, "w": 1600, "h": 1200, "c": "등산열차 기다리며"}, {"n": "4_061.jpg", "d": 4, "w": 1600, "h": 1200, "c": "단풍 사이로 달리는 열차"}, {"n": "4_062.jpg", "d": 4, "w": 1600, "h": 1200, "c": "열차 안에서"}, {"n": "4_063.jpg", "d": 4, "w": 1600, "h": 1200, "c": "해적선이 보이는 점심"}, {"n": "4_064.jpg", "d": 4, "w": 1600, "h": 900, "c": "함박스테이크 정식"}, {"n": "4_065.jpg", "d": 4, "w": 1200, "h": 1600, "c": "해적선 앞에서"}, {"n": "4_066.jpg", "d": 4, "w": 1600, "h": 1200, "c": "해적선 탑승!"}, {"n": "4_067.jpg", "d": 4, "w": 900, "h": 1600, "c": "갑판 위의 엄마"}, {"n": "4_068.jpg", "d": 4, "w": 900, "h": 1600, "c": "호수 위에서 맥주 한 캔"}, {"n": "4_069.jpg", "d": 4, "w": 1600, "h": 900, "c": "아시노호수"}, {"n": "4_070.jpg", "d": 4, "w": 900, "h": 1600, "c": "보물상자 발견"}, {"n": "4_071.jpg", "d": 4, "w": 1600, "h": 900, "c": "대나무 숲에서"}, {"n": "4_072.jpg", "d": 4, "w": 900, "h": 1600, "c": "삼나무 숲길"}, {"n": "4_073.jpg", "d": 4, "w": 1600, "h": 900, "c": "호수가 보이는 정원"}, {"n": "4_074.jpg", "d": 4, "w": 1600, "h": 1200, "c": "호숫가 정원에서 둘이서"}, {"n": "4_075.jpg", "d": 4, "w": 900, "h": 1600, "c": "하코네유모토 다리 위"}, {"n": "4_076.jpg", "d": 4, "w": 1600, "h": 900, "c": "단풍 든 강가"}, {"n": "4_077.jpg", "d": 4, "w": 900, "h": 1600, "c": "도쿄 야경 전망대"}, {"n": "4_078.jpg", "d": 4, "w": 1600, "h": 1200, "c": "야경 앞 셀카"}, {"n": "4_079.jpg", "d": 4, "w": 900, "h": 1600, "c": "반짝이는 도쿄"}, {"n": "4_080.jpg", "d": 4, "w": 900, "h": 1600, "c": "마지막 밤 이자카야"}, {"n": "4_081.jpg", "d": 4, "w": 1600, "h": 1200, "c": "마지막 밤 건배"}, {"n": "4_082.jpg", "d": 4, "w": 1600, "h": 900, "c": "야키토리"}, {"n": "4_083.jpg", "d": 4, "w": 900, "h": 1600, "c": "신주쿠 밤거리"}, {"n": "5_084.jpg", "d": 5, "w": 900, "h": 1600, "c": "호텔 앞에서 출발 준비"}, {"n": "5_085.jpg", "d": 5, "w": 1600, "h": 900, "c": "공항에서 라멘 한 그릇"}, {"n": "5_086.jpg", "d": 5, "w": 1600, "h": 960, "c": "비행기 지연! 11:50 → 21:30"}];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById('total').textContent=P.length;
+document.getElementById('nav').innerHTML=DAYS.map(d=>`<a href="#day${d.n}"><b>${d.n}일차</b>${esc(d.title.split(' · ')[0])}</a>`).join('');
+document.getElementById('days').innerHTML=DAYS.map(d=>{
+  const ps=P.map((p,i)=>({...p,i})).filter(p=>p.d===d.n);
+  return `<section class="day" id="day${d.n}">
+   <div class="ticket"><div class="n"><small>DAY</small><strong>${d.n}</strong></div>
+   <div class="b"><div class="d">${esc(d.date)} · 사진 ${ps.length}장</div><h2>${esc(d.title)}</h2><p>${esc(d.text)}</p></div></div>
+   <div class="grid">${ps.map(p=>{const r=p.w/p.h;const cls=r<0.8?'tall':(r>1.6?'wide':'');
+     return `<button class="ph ${cls}" data-i="${p.i}" aria-label="${esc(p.c)} 크게 보기"><img loading="lazy" src="p/t${esc(p.n)}" alt="${esc(p.c)}"><span>${esc(p.c)}</span></button>`}).join('')}</div></section>`;
+}).join('');
+
+const lb=document.getElementById('lb'),track=document.getElementById('track'),cnt=document.getElementById('cnt'),play=document.getElementById('play');
+track.innerHTML=P.map((p,i)=>`<div class="slide" data-i="${i}"><img loading="lazy" src="p/${esc(p.n)}" alt="${esc(p.c)}"><p>${esc(p.c)}</p></div>`).join('');
+const slides=[...track.children];
+let cur=0,timer=null;
+const label=i=>{const p=P[i];const d=DAYS[p.d-1];cnt.textContent=`${d.n}일차 · ${i+1} / ${P.length}`};
+const go=(i,smooth=true)=>{cur=Math.max(0,Math.min(P.length-1,i));track.scrollTo({left:cur*track.clientWidth,behavior:smooth?'smooth':'auto'});label(cur)};
+const open=i=>{lb.classList.add('on');document.body.style.overflow='hidden';requestAnimationFrame(()=>go(i,false))};
+const stop=()=>{clearInterval(timer);timer=null;play.setAttribute('aria-pressed','false');play.textContent='▶ 자동 넘기기'};
+const close=()=>{stop();lb.classList.remove('on');document.body.style.overflow='';const el=document.querySelector(`.ph[data-i="${cur}"]`);if(el){el.scrollIntoView({block:'center'});el.focus({preventScroll:true})}};
+document.getElementById('days').addEventListener('click',e=>{const b=e.target.closest('.ph');if(b)open(+b.dataset.i)});
+document.getElementById('startShow').addEventListener('click',()=>open(0));
+document.getElementById('toTop').addEventListener('click',()=>window.scrollTo({top:0}));
+document.getElementById('close').addEventListener('click',close);
+document.getElementById('prev').addEventListener('click',()=>{stop();go(cur-1)});
+document.getElementById('next').addEventListener('click',()=>{stop();go(cur+1)});
+play.addEventListener('click',()=>{if(timer){stop();return}play.setAttribute('aria-pressed','true');play.textContent='❚❚ 멈춤';timer=setInterval(()=>go(cur+1>=P.length?0:cur+1),3500)});
+let st;track.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const i=Math.round(track.scrollLeft/track.clientWidth);if(i!==cur){cur=i;label(i)}},80)},{passive:true});
+track.addEventListener('touchstart',()=>{if(timer)stop()},{passive:true});
+addEventListener('resize',()=>{if(lb.classList.contains('on'))go(cur,false)});
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='ArrowRight'){stop();go(cur+1)}else if(e.key==='ArrowLeft'){stop();go(cur-1)}else if(e.key==='Escape')close()});
+}
+</script>
+</body>
+</html>
